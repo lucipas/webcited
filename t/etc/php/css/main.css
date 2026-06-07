@@ -1,0 +1,141 @@
+@layer reset, styles;
+
+
+:root {
+    /* Brand Colors */
+    --color-primary: #1a2c3e;
+    --color-secondary: #346E74;
+    --icon-height: 50px;
+    --blog-height: 11lh;
+    
+}
+
+
+@layer reset {
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+}
+
+@layer styles{
+* {
+    font-family: monospace;
+}
+body {
+	background-color: var(--color-primary);
+	font-size: 17px;
+	margin-top: 1lh;
+}
+nav img {
+	width: var(--icon-height);
+}
+img {
+	display: block;
+}
+nav {
+	background-color: var(--color-primary);
+}
+
+.container {
+	margin: 0;
+	min-height: 200vh;
+	display: grid;
+    	/* Nav takes 250px, the Div takes up the remaining fraction (1fr) of the space */
+    	grid-template-columns: var(--icon-height) 1fr; 
+    	grid-template-rows: 1fr; 
+    
+    	/* Optional: Adds a gap between your nav sidebar and the content div */
+    	gap: 2ch;
+	padding-left: 1ch;
+	padding-right: 1ch;
+}
+
+.contentcontainer{
+	margin-left: 13.33%;
+	margin-right: 13.33%;
+	padding-left: 1ch;
+	padding-right: 1ch;
+	padding-top: 1lh;
+	padding-bottom: 1lh;
+	width: 73.33%;
+	border-radius: 2ch;
+	margin-bottom: 1lh;
+}
+.contentcontainer:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(100, 50, 0, 0.3);
+}
+
+
+.contentcontainer > .title:first-child{
+	font-weight: bold;
+}
+
+.blog {
+	background-color: #CBC5EA; 
+}
+
+.twitter {
+	background-color: #317A81;
+	color: white;
+}
+.location {
+	background-color: #FFB997;
+}
+.about {
+	color: white;
+
+}
+
+div.mdata {
+	margin-bottom: 1lh;
+	padding-bottom: 1lh;
+	display: block;
+}
+
+}

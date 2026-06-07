@@ -1,0 +1,63 @@
+services:
+  # --- CLOUDFLARE TUNNEL ---
+  # Exposes Caddy securely to the internet without opening ports on your router
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    command: tunnel --no-autoupdate run
+    networks:
+      - homelab
+  
+  php:
+    image: php:8.3-fpm-alpine
+    restart: unless-stopped
+    networks:
+      - homelab
+    volumes:
+      - ./t/etc/php:/var/www/html
+
+  # --- CADDY REVERSE PROXY ---
+  # Handles internal routing and directs requests from the tunnel to the proper app
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports: 
+      - 80:9000
+    volumes:
+      - ./t/etc/caddy:/etc/caddy/
+      - ./t/etc/caddy/caddy_data:/data
+      - ./t/etc/caddy/caddy_config:/config
+      - ./t/etc/caddy/www/:/srv/
+      - ./t/etc/php:/var/www/html
+    networks:
+      - homelab
+    depends_on:
+      - ntfy
+
+  # --- NTFY NOTIFICATION SERVICE ---
+  ntfy:
+    image: binwiederhier/ntfy:latest
+    container_name: ntfy
+    restart: unless-stopped
+    command: serve
+    environment:
+      - TZ=${TIMEZONE}
+      - NTFY_BASE_URL=https://ntfy.${DOMAIN}
+      - NTFY_ATTACHMENT_LIMIT=${NTFY_ATTACHMENT_LIMIT}
+    volumes:
+      - ./t/etc/ntfy/data:/var/cache/ntfy
+    networks:
+      - homelab
+
+volumes:
+  caddy_data:
+  caddy_config:
+  ntfy_data:
+
+networks:
+  homelab:
+    driver: bridge

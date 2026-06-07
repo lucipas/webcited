@@ -1,0 +1,28 @@
+http://ntfy.lucipas.dev {
+	reverse_proxy ntfy:80
+}
+
+http://stab.lucipas.dev {
+	root * /srv/
+	file_server
+
+}
+
+http://notch.lucipas.dev , :9000 { 
+    # Set the root directory for your website's files
+    root * /var/www/html
+
+    # Automatically encode responses using gzip/zstd
+    encode gzip
+    try_files {path} {path}/ /index.php
+    # Serve static files directly, and route PHP requests to the PHP-FPM container
+    php_fastcgi php:9000
+
+    # Fallback to standard file serving for assets (CSS, JS, images)
+    file_server
+}
+
+http://aerialtramway.lucipas.dev {
+	header Content-Type "text/plain; charset=utf-8"
+	respond "🚡" 200
+}
